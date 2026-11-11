@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import {
-  ShieldCheck,
   Package,
   ShoppingBag,
   Users,
@@ -79,14 +78,14 @@ function TablePagination({
   const pageNumbers = getPageNumbers();
 
   return (
-    <div className="px-4 py-3 border-t border-slate-800/80 bg-[#090d14] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <div className="flex items-center gap-3 text-slate-400">
+    <div className="px-4 py-3 border-t border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div className="flex items-center gap-3 text-slate-600">
         <span>
-          Mostrando <strong className="text-white font-semibold">{startItem}</strong> -{' '}
-          <strong className="text-white font-semibold">{endItem}</strong> de{' '}
-          <strong className="text-white font-semibold">{totalItems}</strong> registros
+          Mostrando <strong className="text-slate-900 font-semibold">{startItem}</strong> -{' '}
+          <strong className="text-slate-900 font-semibold">{endItem}</strong> de{' '}
+          <strong className="text-slate-900 font-semibold">{totalItems}</strong> registros
         </span>
-        <div className="hidden sm:flex items-center gap-1.5 ml-2 pl-3 border-l border-slate-800">
+        <div className="hidden sm:flex items-center gap-1.5 ml-2 pl-3 border-l border-slate-200">
           <span className="text-[11px] text-slate-500">Filas:</span>
           <select
             value={itemsPerPage}
@@ -94,7 +93,7 @@ function TablePagination({
               onItemsPerPageChange(Number(e.target.value));
               onPageChange(1);
             }}
-            className="bg-[#121824] border border-slate-700/80 rounded-md px-2 py-0.5 text-[11px] text-white focus:outline-none cursor-pointer"
+            className="bg-white border border-slate-300 rounded-md px-2 py-0.5 text-[11px] text-slate-900 focus:outline-none cursor-pointer"
           >
             {pageSizeOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -109,7 +108,7 @@ function TablePagination({
         <button
           onClick={() => onPageChange(Math.max(1, currentPage - 1))}
           disabled={currentPage <= 1}
-          className="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1 font-semibold text-[11px]"
+          className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 hover:text-slate-900 transition-colors cursor-pointer flex items-center gap-1 font-semibold text-[11px]"
         >
           <ChevronLeft className="w-3.5 h-3.5" /> Anterior
         </button>
@@ -118,7 +117,7 @@ function TablePagination({
           {pageNumbers.map((p, idx) => {
             if (p === '...') {
               return (
-                <span key={`dots-${idx}`} className="px-1 text-slate-600 font-bold">
+                <span key={`dots-${idx}`} className="px-1 text-slate-400 font-bold">
                   ...
                 </span>
               );
@@ -130,8 +129,8 @@ function TablePagination({
                 onClick={() => onPageChange(pageNum)}
                 className={`w-7 h-7 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
                   currentPage === pageNum
-                    ? 'bg-cyan-600 text-white shadow-md shadow-cyan-950 font-black'
-                    : 'bg-slate-800/60 hover:bg-slate-700 text-slate-300 hover:text-white'
+                    ? 'bg-cyan-600 text-white shadow-sm font-black'
+                    : 'bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 hover:text-slate-900'
                 }`}
               >
                 {pageNum}
@@ -143,7 +142,7 @@ function TablePagination({
         <button
           onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
           disabled={currentPage >= totalPages}
-          className="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1 font-semibold text-[11px]"
+          className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 hover:text-slate-900 transition-colors cursor-pointer flex items-center gap-1 font-semibold text-[11px]"
         >
           Siguiente <ChevronRight className="w-3.5 h-3.5" />
         </button>
@@ -626,37 +625,40 @@ export default function AdminConsolePage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 flex flex-col lg:flex-row antialiased">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row antialiased">
       {/* ------------------------------------------------------------------ */}
-      {/* SIDEBAR NAVIGATION (ENTERPRISE SLATE) */}
+      {/* SIDEBAR NAVIGATION (CLEAN LIGHT MODE) */}
       {/* ------------------------------------------------------------------ */}
-      <aside className="w-full lg:w-72 bg-[#0c1018] border-r border-slate-800/90 flex flex-col justify-between shrink-0">
+      <aside className="w-full lg:w-72 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 shadow-xs">
         <div>
           {/* Brand Header */}
-          <div className="p-6 border-b border-slate-800/80">
+          <div className="p-6 border-b border-slate-200">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-800 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-cyan-950/50">
-                <ShieldCheck className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-black tracking-wider text-base text-white leading-none">
-                  SUMAQ CORE
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-sumaq.png"
+                alt="SUMAQ"
+                className="h-9 w-auto object-contain"
+              />
+              <div className="flex flex-col border-l border-slate-200 pl-3">
+                <span className="font-black tracking-wider text-sm text-slate-900 leading-none">
+                  ADMIN CORE
                 </span>
-                <span className="text-[10px] tracking-widest text-cyan-400 font-bold uppercase mt-1">
+                <span className="text-[10px] tracking-widest text-cyan-700 font-bold uppercase mt-1">
                   E-Commerce & ERP
                 </span>
               </div>
             </div>
 
-            <div className="mt-4 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-400 font-bold flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="mt-4 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-700 font-bold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               SISTEMA ACTIVO • MERCADO PAGO V2
             </div>
           </div>
 
           {/* Navigation Links */}
           <nav className="p-4 space-y-1.5 text-xs font-semibold">
-            <div className="px-3 pt-2 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
+            <div className="px-3 pt-2 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-400">
               Operaciones E-Commerce
             </div>
 
@@ -664,12 +666,12 @@ export default function AdminConsolePage() {
               onClick={() => setActiveSection('overview')}
               className={`w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                 activeSection === 'overview'
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-cyan-50 text-cyan-900 border border-cyan-200 font-bold shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Activity className="w-4 h-4 text-cyan-400" /> Resumen Ejecutivo
+                <Activity className="w-4 h-4 text-cyan-600" /> Resumen Ejecutivo
               </span>
             </button>
 
@@ -677,15 +679,15 @@ export default function AdminConsolePage() {
               onClick={() => setActiveSection('orders')}
               className={`w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                 activeSection === 'orders'
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-cyan-50 text-cyan-900 border border-cyan-200 font-bold shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <ShoppingBag className="w-4 h-4 text-emerald-400" /> Órdenes, Pagos & Envío
+                <ShoppingBag className="w-4 h-4 text-emerald-600" /> Órdenes, Pagos & Envío
               </span>
               {pendingOrders > 0 && (
-                <span className="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
+                <span className="text-[10px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-bold">
                   {pendingOrders} pend.
                 </span>
               )}
@@ -695,14 +697,14 @@ export default function AdminConsolePage() {
               onClick={() => setActiveSection('products')}
               className={`w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                 activeSection === 'products'
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-cyan-50 text-cyan-900 border border-cyan-200 font-bold shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Package className="w-4 h-4 text-blue-400" /> Catálogo & Stock
+                <Package className="w-4 h-4 text-blue-600" /> Catálogo & Stock
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-bold">
+              <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-bold">
                 {products.length}
               </span>
             </button>
@@ -711,21 +713,21 @@ export default function AdminConsolePage() {
               onClick={() => setActiveSection('inventory')}
               className={`w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                 activeSection === 'inventory'
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-cyan-50 text-cyan-900 border border-cyan-200 font-bold shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Layers className="w-4 h-4 text-indigo-400" /> Kardex & Movimientos
+                <Layers className="w-4 h-4 text-indigo-600" /> Kardex & Movimientos
               </span>
               {lowStockProducts.length > 0 && (
-                <span className="text-[10px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">
+                <span className="text-[10px] px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-bold">
                   {lowStockProducts.length} alerta
                 </span>
               )}
             </button>
 
-            <div className="px-3 pt-4 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
+            <div className="px-3 pt-4 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-400">
               Pasarela & Seguridad
             </div>
 
@@ -733,18 +735,18 @@ export default function AdminConsolePage() {
               onClick={() => setActiveSection('payments')}
               className={`w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                 activeSection === 'payments'
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-cyan-50 text-cyan-900 border border-cyan-200 font-bold shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Webhook className="w-4 h-4 text-sky-400" /> Mercado Pago & Webhooks
+                <Webhook className="w-4 h-4 text-sky-600" /> Mercado Pago & Webhooks
               </span>
               <span
-                className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase ${
+                className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase border ${
                   mpConfig.configured
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : 'bg-amber-500/20 text-amber-300'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200'
                 }`}
               >
                 {mpConfig.configured ? mpConfig.mode : 'setup'}
@@ -755,14 +757,14 @@ export default function AdminConsolePage() {
               onClick={() => setActiveSection('users')}
               className={`w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                 activeSection === 'users'
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-cyan-50 text-cyan-900 border border-cyan-200 font-bold shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Users className="w-4 h-4 text-purple-400" /> Auditoría de Accesos
+                <Users className="w-4 h-4 text-purple-600" /> Auditoría de Accesos
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-bold">
+              <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-bold">
                 {users.length}
               </span>
             </button>
@@ -771,32 +773,32 @@ export default function AdminConsolePage() {
               onClick={() => setActiveSection('system')}
               className={`w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                 activeSection === 'system'
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-cyan-50 text-cyan-900 border border-cyan-200 font-bold shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Database className="w-4 h-4 text-amber-400" /> Neon DB & Blob Status
+                <Database className="w-4 h-4 text-amber-600" /> Neon DB & Blob Status
               </span>
             </button>
           </nav>
         </div>
 
         {/* Sidebar Footer with Operator Info */}
-        <div className="p-4 border-t border-slate-800/80 bg-[#090d14] space-y-3">
+        <div className="p-4 border-t border-slate-200 bg-slate-50/70 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-cyan-600/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center font-bold text-xs shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-cyan-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                 OP
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold text-white truncate">{session?.user?.name || 'Operador SUMAQ'}</p>
+                <p className="text-xs font-bold text-slate-900 truncate">{session?.user?.name || 'Operador SUMAQ'}</p>
                 <p className="text-[10px] text-slate-500 truncate">{session?.user?.email || 'admin@sumaq.pe'}</p>
               </div>
             </div>
             <button
               onClick={handleAdminLogout}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
               title="Cerrar sesión de la consola"
             >
               <LogOut className="w-4 h-4" />
@@ -806,23 +808,23 @@ export default function AdminConsolePage() {
           <Link
             href="/"
             target="_blank"
-            className="w-full py-2 px-3 rounded-lg bg-slate-800/60 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 border border-slate-700/60 transition-colors"
+            className="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 text-[11px] font-semibold flex items-center justify-center gap-1.5 border border-slate-200 shadow-2xs transition-colors"
           >
-            <Eye className="w-3.5 h-3.5 text-cyan-400" /> Ver Tienda en Vivo &rarr;
+            <Eye className="w-3.5 h-3.5 text-cyan-600" /> Ver Tienda en Vivo &rarr;
           </Link>
         </div>
       </aside>
 
       {/* ------------------------------------------------------------------ */}
-      {/* MAIN CONSOLE WORKSPACE */}
+      {/* MAIN CONSOLE WORKSPACE (LIGHT MODE) */}
       {/* ------------------------------------------------------------------ */}
-      <main className="flex-1 flex flex-col min-w-0 bg-[#07090e]">
+      <main className="flex-1 flex flex-col min-w-0 bg-slate-50">
         {/* Top Operational Bar */}
-        <header className="h-16 border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <header className="h-16 border-b border-slate-200 bg-white/95 backdrop-blur-md px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-500">Consola</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-            <span className="text-white font-bold capitalize">
+            <span className="text-slate-500 font-medium">Consola</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+            <span className="text-slate-900 font-bold capitalize">
               {activeSection === 'overview' && 'Resumen Ejecutivo'}
               {activeSection === 'products' && 'Catálogo, Precios & Stock'}
               {activeSection === 'inventory' && 'Kardex de Inventario'}
@@ -834,14 +836,14 @@ export default function AdminConsolePage() {
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-slate-400 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+            <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-slate-600 px-3 py-1 rounded-lg bg-slate-100 border border-slate-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-600" />
               <span>UTC-5 (Lima): {currentTime}</span>
             </div>
 
             <button
               onClick={fetchData}
-              className="p-2 rounded-lg bg-slate-800/60 hover:bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer shadow-2xs"
               title="Sincronizar datos"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -851,8 +853,8 @@ export default function AdminConsolePage() {
 
         {/* Toast Floating Alert */}
         {toastMessage && (
-          <div className="fixed top-20 right-6 z-50 p-4 rounded-xl bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 text-xs font-semibold flex items-center gap-2 shadow-2xl backdrop-blur-md">
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+          <div className="fixed top-20 right-6 z-50 p-4 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-semibold flex items-center gap-2 shadow-xl">
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
             <span>{toastMessage}</span>
           </div>
         )}
@@ -865,83 +867,83 @@ export default function AdminConsolePage() {
           {activeSection === 'overview' && (
             <div className="space-y-8">
               <div>
-                <h2 className="text-2xl font-black text-white">Panel de Control Operativo E-Commerce</h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <h2 className="text-2xl font-black text-slate-900">Panel de Control Operativo E-Commerce</h2>
+                <p className="text-xs text-slate-500 mt-1">
                   Métricas en tiempo real de inventario reservado/físico, cobros en Mercado Pago y despachos nacionales.
                 </p>
               </div>
 
               {/* KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800/90">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         Equipos & Stock
                       </p>
-                      <h3 className="text-3xl font-black text-white mt-1">{products.length}</h3>
+                      <h3 className="text-3xl font-black text-slate-900 mt-1">{products.length}</h3>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center">
                       <Package className="w-5 h-5" />
                     </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                     <span>{hairCount} Hair / {barberCount} Barber</span>
                     {lowStockProducts.length > 0 ? (
-                      <span className="text-rose-400 font-bold">
+                      <span className="text-rose-600 font-bold">
                         {lowStockProducts.length} stock crítico
                       </span>
                     ) : (
-                      <span className="text-emerald-400 font-semibold">Stock Óptimo</span>
+                      <span className="text-emerald-600 font-semibold">Stock Óptimo</span>
                     )}
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800/90">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         Órdenes Totales
                       </p>
-                      <h3 className="text-3xl font-black text-white mt-1">{orders.length}</h3>
+                      <h3 className="text-3xl font-black text-slate-900 mt-1">{orders.length}</h3>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
                       <ShoppingBag className="w-5 h-5" />
                     </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
-                    <span className="text-emerald-400 font-semibold">{paidOrdersCount} pagadas</span>
-                    <span className="text-amber-400 font-semibold">{pendingOrders} en espera</span>
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <span className="text-emerald-600 font-semibold">{paidOrdersCount} pagadas</span>
+                    <span className="text-amber-600 font-semibold">{pendingOrders} en espera</span>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800/90">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         Volumen en Órdenes
                       </p>
-                      <h3 className="text-3xl font-black text-emerald-400 mt-1">
+                      <h3 className="text-3xl font-black text-emerald-600 mt-1">
                         S/ {totalRevenue.toFixed(2)}
                       </h3>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 border border-cyan-100 flex items-center justify-center">
                       <DollarSign className="w-5 h-5" />
                     </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                     <span>Pagado confirmado:</span>
-                    <strong className="text-white">S/ {confirmedPaidRevenue.toFixed(2)}</strong>
+                    <strong className="text-slate-900">S/ {confirmedPaidRevenue.toFixed(2)}</strong>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800/90">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         Pasarela Mercado Pago
                       </p>
-                      <h3 className="text-xl font-black text-white mt-2 uppercase">
+                      <h3 className="text-xl font-black text-slate-900 mt-2 uppercase">
                         {mpConfig.configured
                           ? mpConfig.mode === 'production'
                             ? 'Producción Activa'
@@ -949,34 +951,34 @@ export default function AdminConsolePage() {
                           : 'Modo Asistido'}
                       </h3>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center">
                       <CreditCard className="w-5 h-5" />
                     </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                     <span>Webhooks recibidos:</span>
-                    <strong className="text-sky-400">{webhookEvents.length} eventos</strong>
+                    <strong className="text-sky-600">{webhookEvents.length} eventos</strong>
                   </div>
                 </div>
               </div>
 
               {/* Low Stock Alert Strip */}
               {lowStockProducts.length > 0 && (
-                <div className="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30 flex flex-wrap items-center justify-between gap-4">
+                <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-rose-200 uppercase tracking-wider">
+                      <h4 className="text-xs font-bold text-rose-900 uppercase tracking-wider">
                         Alerta de Reposición de Inventario ({lowStockProducts.length} equipos con bajo stock)
                       </h4>
-                      <p className="text-xs text-rose-300/80 mt-0.5">
+                      <p className="text-xs text-rose-700 mt-0.5">
                         {lowStockProducts.map((p) => `${p.name} (${Math.max(0, (p.stock ?? 0) - (p.reservedStock ?? 0))} disp.)`).join(' • ')}
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={() => setActiveSection('products')}
-                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
                   >
                     Abastecer Stock &rarr;
                   </button>
@@ -984,10 +986,10 @@ export default function AdminConsolePage() {
               )}
 
               {/* Quick Actions Strip */}
-              <div className="p-6 rounded-2xl bg-[#0c1018] border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h4 className="font-bold text-sm text-white">Acciones Rápidas de Administración</h4>
-                  <p className="text-xs text-slate-400">
+                  <h4 className="font-bold text-sm text-slate-900">Acciones Rápidas de Administración</h4>
+                  <p className="text-xs text-slate-500">
                     Gestiona productos, audita cobros de Mercado Pago o despacha órdenes pendientes.
                   </p>
                 </div>
@@ -1001,7 +1003,7 @@ export default function AdminConsolePage() {
                         punchline: '',
                         temp: '250°C (480°F)',
                         voltage: ['220V'],
-                        prices: { reg: 380, min: 360, salonPack: 350 },
+                        prices: { reg: 350, min: 350, salonPack: 350 },
                         images: ['https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800'],
                         specs: { placas: 'Titanio', garantia: '6 meses oficial' },
                         shortDesc: '',
@@ -1013,21 +1015,21 @@ export default function AdminConsolePage() {
                       });
                       setModalOpen(true);
                     }}
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-cyan-900/30 transition-all cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition-all cursor-pointer"
                   >
                     <Plus className="w-4 h-4" /> Agregar Nuevo Equipo
                   </button>
                   <button
                     onClick={() => setActiveSection('orders')}
-                    className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <ShoppingBag className="w-4 h-4 text-emerald-400" /> Gestionar Órdenes
+                    <ShoppingBag className="w-4 h-4 text-emerald-600" /> Gestionar Órdenes
                   </button>
                   <button
                     onClick={() => setActiveSection('payments')}
-                    className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <Webhook className="w-4 h-4 text-sky-400" /> Monitor Mercado Pago
+                    <Webhook className="w-4 h-4 text-sky-600" /> Monitor Mercado Pago
                   </button>
                 </div>
               </div>
@@ -1041,9 +1043,9 @@ export default function AdminConsolePage() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-black text-white">Catálogo, Precios & Control de Stock</h2>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Administra fotos con Vercel Blob, precios minoristas/mayoristas y stock disponible en tiempo real.
+                  <h2 className="text-2xl font-black text-slate-900">Catálogo, Precios & Control de Stock</h2>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Administra fotos con Vercel Blob, precios oficiales y stock disponible en tiempo real.
                   </p>
                 </div>
 
@@ -1055,7 +1057,7 @@ export default function AdminConsolePage() {
                       punchline: '',
                       temp: '250°C (480°F)',
                       voltage: ['220V'],
-                      prices: { reg: 380, min: 360, salonPack: 350 },
+                      prices: { reg: 350, min: 350, salonPack: 350 },
                       images: ['https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800'],
                       specs: { placas: 'Titanio', garantia: '6 meses oficial' },
                       shortDesc: '',
@@ -1067,7 +1069,7 @@ export default function AdminConsolePage() {
                     });
                     setModalOpen(true);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-cyan-900/40 transition-all cursor-pointer self-start sm:self-auto"
+                  className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all cursor-pointer self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4" /> Nuevo Equipo
                 </button>
@@ -1084,9 +1086,9 @@ export default function AdminConsolePage() {
                       setProductsPage(1);
                     }}
                     placeholder="Buscar equipo por nombre, SKU o punchline..."
-                    className="w-full bg-[#0d121c] border border-slate-800 rounded-xl px-4 py-2.5 pl-10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 pl-10 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-600 shadow-2xs"
                   />
-                  <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 </div>
 
                 <div className="flex gap-2">
@@ -1097,8 +1099,8 @@ export default function AdminConsolePage() {
                     }}
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                       selectedCategoryFilter === 'all'
-                        ? 'bg-slate-700 text-white'
-                        : 'bg-[#0d121c] text-slate-400 hover:text-white border border-slate-800'
+                        ? 'bg-slate-900 text-white shadow-2xs'
+                        : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
                     }`}
                   >
                     Todos ({products.length})
@@ -1110,8 +1112,8 @@ export default function AdminConsolePage() {
                     }}
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                       selectedCategoryFilter === 'hair'
-                        ? 'bg-cyan-600 text-white'
-                        : 'bg-[#0d121c] text-slate-400 hover:text-white border border-slate-800'
+                        ? 'bg-cyan-600 text-white shadow-2xs'
+                        : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
                     }`}
                   >
                     Línea Hair ({hairCount})
@@ -1123,8 +1125,8 @@ export default function AdminConsolePage() {
                     }}
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                       selectedCategoryFilter === 'barber'
-                        ? 'bg-amber-600 text-white'
-                        : 'bg-[#0d121c] text-slate-400 hover:text-white border border-slate-800'
+                        ? 'bg-amber-600 text-white shadow-2xs'
+                        : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
                     }`}
                   >
                     Línea Barber ({barberCount})
@@ -1133,11 +1135,11 @@ export default function AdminConsolePage() {
               </div>
 
               {/* Products Table */}
-              <div className="bg-[#0c1018] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-800/80 text-slate-400 bg-slate-900/50">
+                      <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
                         <th className="py-3 px-4 font-bold">Equipo / SKU</th>
                         <th className="py-3 px-4 font-bold">Categoría</th>
                         <th className="py-3 px-4 font-bold">Stock Disponible</th>
@@ -1146,7 +1148,7 @@ export default function AdminConsolePage() {
                         <th className="py-3 px-4 font-bold text-right">Acciones</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-slate-200">
                       {paginatedProducts.length === 0 ? (
                         <tr>
                           <td colSpan={6} className="py-12 text-center text-slate-500">
@@ -1161,18 +1163,18 @@ export default function AdminConsolePage() {
                           const isLow = avail <= (p.lowStockThreshold ?? 3);
 
                           return (
-                            <tr key={p.id} className="hover:bg-slate-800/30 transition-colors">
+                            <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                               <td className="py-3.5 px-4">
                                 <div className="flex items-center gap-3">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
                                     src={p.images[0]}
                                     alt={p.name}
-                                    className="w-12 h-12 rounded-lg object-cover bg-black border border-slate-800 shrink-0"
+                                    className="w-12 h-12 rounded-lg object-contain bg-slate-50 border border-slate-200 shrink-0 p-1"
                                   />
                                   <div className="min-w-0 max-w-xs">
-                                    <p className="font-bold text-white truncate">{p.name}</p>
-                                    <p className="text-[10px] text-slate-400 font-mono">
+                                    <p className="font-bold text-slate-900 truncate">{p.name}</p>
+                                    <p className="text-[10px] text-slate-500 font-mono">
                                       SKU: {p.sku || `SMQ-${p.id}`}
                                     </p>
                                   </div>
@@ -1182,8 +1184,8 @@ export default function AdminConsolePage() {
                                 <span
                                   className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                     p.category === 'hair'
-                                      ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-                                      : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                                      ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                      : 'bg-amber-50 text-amber-700 border border-amber-200'
                                   }`}
                                 >
                                   {p.category}
@@ -1194,25 +1196,25 @@ export default function AdminConsolePage() {
                                   <span
                                     className={`px-2.5 py-0.5 rounded-md font-bold text-xs ${
                                       avail <= 0
-                                        ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                                        ? 'bg-rose-50 text-rose-700 border border-rose-200'
                                         : isLow
-                                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                                        : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                        : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                     }`}
                                   >
                                     {avail} disp.
                                   </span>
                                   {reserved > 0 && (
-                                    <span className="text-[10px] text-amber-400 font-mono">
+                                    <span className="text-[10px] text-amber-600 font-mono">
                                       ({reserved} reserv.)
                                     </span>
                                   )}
                                 </div>
                               </td>
-                              <td className="py-3.5 px-4 font-bold text-white text-sm">
+                              <td className="py-3.5 px-4 font-bold text-slate-900 text-sm">
                                 S/ {p.prices?.reg}
                               </td>
-                              <td className="py-3.5 px-4 font-bold text-emerald-400">
+                              <td className="py-3.5 px-4 font-bold text-emerald-600">
                                 S/ {p.prices?.salonPack}
                               </td>
                               <td className="py-3.5 px-4 text-right">
@@ -1224,7 +1226,7 @@ export default function AdminConsolePage() {
                                       setStockType('restock');
                                       setStockReason('');
                                     }}
-                                    className="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-600 hover:text-white text-indigo-300 text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1"
+                                    className="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 border border-indigo-200 text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1"
                                     title="Ajustar Stock (Kardex)"
                                   >
                                     <Sliders className="w-3 h-3" /> Stock
@@ -1232,7 +1234,7 @@ export default function AdminConsolePage() {
                                   <Link
                                     href={`/producto/${p.slug}`}
                                     target="_blank"
-                                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                                    className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 border border-slate-200 transition-colors"
                                     title="Ver en tienda"
                                   >
                                     <ExternalLink className="w-3.5 h-3.5" />
@@ -1242,13 +1244,13 @@ export default function AdminConsolePage() {
                                       setEditingProduct(p);
                                       setModalOpen(true);
                                     }}
-                                    className="px-2.5 py-1.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600 hover:text-white text-cyan-400 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
+                                    className="px-2.5 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-600 hover:text-white text-cyan-700 border border-cyan-200 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" /> Editar
                                   </button>
                                   <button
                                     onClick={() => handleDeleteProduct(p.slug, p.name)}
-                                    className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-colors cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors cursor-pointer"
                                     title="Eliminar equipo"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -1283,24 +1285,24 @@ export default function AdminConsolePage() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-black text-white">Kardex & Auditoría de Inventario</h2>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <h2 className="text-2xl font-black text-slate-900">Kardex & Auditoría de Inventario</h2>
+                  <p className="text-xs text-slate-500 mt-1">
                     Registro inmutable de ingresos de mercadería, reservas de carrito, ventas confirmadas y liberaciones.
                   </p>
                 </div>
                 <button
                   onClick={() => setActiveSection('products')}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer transition-colors self-start sm:self-auto"
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-colors self-start sm:self-auto shadow-xs"
                 >
                   Ajustar Stock de un Equipo &rarr;
                 </button>
               </div>
 
-              <div className="bg-[#0c1018] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-800/80 text-slate-400 bg-slate-900/50">
+                      <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
                         <th className="py-3 px-4 font-bold">Fecha / Hora</th>
                         <th className="py-3 px-4 font-bold">Equipo</th>
                         <th className="py-3 px-4 font-bold">Tipo Movimiento</th>
@@ -1310,7 +1312,7 @@ export default function AdminConsolePage() {
                         <th className="py-3 px-4 font-bold text-right">Operador</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-slate-200">
                       {stockMovements.length === 0 ? (
                         <tr>
                           <td colSpan={7} className="py-12 text-center text-slate-500">
@@ -1319,43 +1321,43 @@ export default function AdminConsolePage() {
                         </tr>
                       ) : (
                         stockMovements.map((mov) => (
-                          <tr key={mov.id} className="hover:bg-slate-800/30 transition-colors">
-                            <td className="py-3 px-4 text-slate-400 font-mono text-[11px]">
+                          <tr key={mov.id} className="hover:bg-slate-50/80 transition-colors">
+                            <td className="py-3 px-4 text-slate-500 font-mono text-[11px]">
                               {new Date(mov.createdAt).toLocaleString('es-PE')}
                             </td>
-                            <td className="py-3 px-4 font-bold text-white">
+                            <td className="py-3 px-4 font-bold text-slate-900">
                               {mov.productName || `Equipo #${mov.productId}`}
                             </td>
                             <td className="py-3 px-4">
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                   mov.movementType === 'restock' || mov.movementType === 'return'
-                                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                     : mov.movementType === 'commit'
-                                    ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
+                                    ? 'bg-cyan-50 text-cyan-700 border border-cyan-200'
                                     : mov.movementType === 'reserve'
-                                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                                    : 'bg-slate-800 text-slate-300'
+                                    ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                    : 'bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                               >
                                 {mov.movementType}
                               </span>
                             </td>
                             <td className="py-3 px-4 font-mono font-bold">
-                              <span className={mov.quantityDelta > 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                              <span className={mov.quantityDelta > 0 ? 'text-emerald-600' : 'text-rose-600'}>
                                 {mov.quantityDelta > 0 ? `+${mov.quantityDelta}` : mov.quantityDelta}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-slate-300 font-mono">
-                              <strong className="text-white">{mov.stockAfter}</strong>{' '}
+                            <td className="py-3 px-4 text-slate-600 font-mono">
+                              <strong className="text-slate-900">{mov.stockAfter}</strong>{' '}
                               <span className="text-[10px] text-slate-500">
                                 ({mov.reservedAfter} res.)
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-slate-400 max-w-xs truncate">
+                            <td className="py-3 px-4 text-slate-600 max-w-xs truncate">
                               {mov.reason || (mov.orderId ? `Orden #${mov.orderId}` : '—')}
                             </td>
-                            <td className="py-3 px-4 text-right text-slate-400 font-mono text-[11px]">
+                            <td className="py-3 px-4 text-right text-slate-500 font-mono text-[11px]">
                               {mov.actor}
                             </td>
                           </tr>
@@ -1375,8 +1377,8 @@ export default function AdminConsolePage() {
             <div className="space-y-6">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-black text-white">Gestión de Órdenes, Pagos & Despacho</h2>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <h2 className="text-2xl font-black text-slate-900">Gestión de Órdenes, Pagos & Despacho</h2>
+                  <p className="text-xs text-slate-500 mt-1">
                     Controla el estado financiero (Mercado Pago / WhatsApp), reserva de stock y códigos de seguimiento.
                   </p>
                 </div>
@@ -1388,7 +1390,7 @@ export default function AdminConsolePage() {
                       setOrderFilter(e.target.value);
                       setOrdersPage(1);
                     }}
-                    className="bg-[#0d121c] border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-cyan-500 cursor-pointer"
+                    className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 font-semibold focus:outline-none focus:border-cyan-600 cursor-pointer shadow-2xs"
                   >
                     <option value="all">Estado Logístico: Todos ({orders.length})</option>
                     <option value="pending_any">Pendientes de Pago ({pendingOrders})</option>
@@ -1405,7 +1407,7 @@ export default function AdminConsolePage() {
                       setPaymentFilter(e.target.value);
                       setOrdersPage(1);
                     }}
-                    className="bg-[#0d121c] border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-cyan-500 cursor-pointer"
+                    className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 font-semibold focus:outline-none focus:border-cyan-600 cursor-pointer shadow-2xs"
                   >
                     <option value="all">Estado Pago: Todos</option>
                     <option value="paid">Pagado Verificado ({paidOrdersCount})</option>
@@ -1418,15 +1420,15 @@ export default function AdminConsolePage() {
               </div>
 
               {filteredOrders.length === 0 ? (
-                <div className="py-20 text-center bg-[#0d121c] border border-slate-800 rounded-2xl text-slate-400 text-xs">
+                <div className="py-20 text-center bg-white border border-slate-200 rounded-2xl text-slate-500 text-xs shadow-xs">
                   No hay órdenes que coincidan con los filtros seleccionados.
                 </div>
               ) : (
-                <div className="bg-[#0c1018] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-slate-800/80 text-slate-400 bg-slate-900/50">
+                        <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
                           <th className="py-3 px-4 font-bold">Código Orden</th>
                           <th className="py-3 px-4 font-bold">Cliente / Comprobante</th>
                           <th className="py-3 px-4 font-bold">Pasarela & Pago</th>
@@ -1436,11 +1438,11 @@ export default function AdminConsolePage() {
                           <th className="py-3 px-4 font-bold text-right">Acciones</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/60">
+                      <tbody className="divide-y divide-slate-200">
                         {paginatedOrders.map((ord) => (
-                          <tr key={ord.id} className="hover:bg-slate-800/30 transition-colors">
+                          <tr key={ord.id} className="hover:bg-slate-50/80 transition-colors">
                             <td className="py-3.5 px-4">
-                              <span className="font-mono font-black text-white block">
+                              <span className="font-mono font-black text-slate-900 block">
                                 {ord.orderNumber || `#${ord.id}`}
                               </span>
                               <span className="text-[10px] text-slate-500">
@@ -1448,8 +1450,8 @@ export default function AdminConsolePage() {
                               </span>
                             </td>
                             <td className="py-3.5 px-4">
-                              <p className="font-bold text-white">{ord.customerName}</p>
-                              <p className="text-[10px] text-slate-400 uppercase">
+                              <p className="font-bold text-slate-900">{ord.customerName}</p>
+                              <p className="text-[10px] text-slate-500 uppercase">
                                 {ord.invoiceType || 'boleta'}: {ord.customerDoc} • {ord.customerPhone}
                               </p>
                             </td>
@@ -1458,12 +1460,12 @@ export default function AdminConsolePage() {
                                 <span
                                   className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
                                     ord.paymentStatus === 'paid'
-                                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                       : ord.paymentStatus === 'pending'
-                                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
                                       : ord.paymentStatus === 'failed'
-                                      ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                                      : 'bg-slate-800 text-slate-300'
+                                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                                      : 'bg-slate-100 text-slate-700 border border-slate-200'
                                   }`}
                                 >
                                   {ord.paymentStatus === 'paid'
@@ -1476,31 +1478,31 @@ export default function AdminConsolePage() {
                                     ? 'REEMBOLSADO'
                                     : 'PENDIENTE PAGO'}
                                 </span>
-                                <span className="text-[10px] text-slate-400">
+                                <span className="text-[10px] text-slate-500">
                                   {ord.paymentGateway === 'mercadopago' ? '💳 Mercado Pago' : '💬 WhatsApp'}
                                 </span>
                               </div>
                             </td>
                             <td className="py-3.5 px-4">
-                              <span className="capitalize font-semibold text-slate-300 block">
+                              <span className="capitalize font-semibold text-slate-800 block">
                                 {ord.deliveryType === 'almacen' ? 'Retiro Sede' : `Envío (${ord.city})`}
                               </span>
                               {ord.trackingCode ? (
-                                <span className="text-[10px] text-cyan-400 font-mono">
+                                <span className="text-[10px] text-cyan-700 font-mono font-semibold">
                                   {ord.shippingCarrier}: {ord.trackingCode}
                                 </span>
                               ) : (
                                 <p className="text-[10px] text-slate-500 truncate max-w-[180px]">{ord.address}</p>
                               )}
                             </td>
-                            <td className="py-3.5 px-4 font-black text-emerald-400 text-sm whitespace-nowrap">
+                            <td className="py-3.5 px-4 font-black text-emerald-600 text-sm whitespace-nowrap">
                               S/ {Number(ord.total).toFixed(2)}
                             </td>
                             <td className="py-3.5 px-4">
                               <select
                                 value={ord.status || 'pendiente_pago'}
                                 onChange={(e) => handleStatusChange(ord.id, e.target.value)}
-                                className="bg-[#121824] border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none cursor-pointer"
+                                className="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-900 focus:outline-none cursor-pointer"
                               >
                                 <option value="pendiente_pago">Pendiente Pago</option>
                                 <option value="pendiente_whatsapp">Pendiente WhatsApp</option>
@@ -1515,7 +1517,7 @@ export default function AdminConsolePage() {
                               <div className="flex items-center justify-end gap-1.5">
                                 <button
                                   onClick={() => openOrderDetail(ord)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-cyan-600/20 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-colors text-[11px] font-bold cursor-pointer"
+                                  className="px-2.5 py-1.5 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-200 hover:bg-cyan-600 hover:text-white transition-colors text-[11px] font-bold cursor-pointer"
                                 >
                                   Gestionar
                                 </button>
@@ -1523,7 +1525,7 @@ export default function AdminConsolePage() {
                                   href={`https://wa.me/${ord.customerPhone.replace(/[^0-9]/g, '')}?text=Hola%20${encodeURIComponent(ord.customerName)},%20te%20escribimos%20de%20SUMAQ%20Importaciones%20respecto%20a%20tu%20orden%20${encodeURIComponent(ord.orderNumber || `#${ord.id}`)}.`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="p-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-colors"
+                                  className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
                                   title="Contactar por WhatsApp"
                                 >
                                   <MessageCircle className="w-3.5 h-3.5" />
@@ -1556,70 +1558,70 @@ export default function AdminConsolePage() {
           {activeSection === 'payments' && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-black text-white">Pasarela Mercado Pago & Auditoría de Webhooks</h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <h2 className="text-2xl font-black text-slate-900">Pasarela Mercado Pago & Auditoría de Webhooks</h2>
+                <p className="text-xs text-slate-500 mt-1">
                   Monitorea las notificaciones firmadas (HMAC-SHA256) y el estado de las credenciales de cobro.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="p-5 rounded-2xl bg-[#0c1018] border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Estado Credenciales MP
                   </span>
-                  <p className="text-lg font-black text-white flex items-center gap-2">
+                  <p className="text-lg font-black text-slate-900 flex items-center gap-2">
                     <span
                       className={`w-2.5 h-2.5 rounded-full ${
-                        mpConfig.configured ? 'bg-emerald-400' : 'bg-amber-400'
+                        mpConfig.configured ? 'bg-emerald-500' : 'bg-amber-500'
                       }`}
                     />
                     {mpConfig.configured
                       ? `Conectado (${mpConfig.mode.toUpperCase()})`
                       : 'MP_ACCESS_TOKEN Pendiente'}
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     {mpConfig.configured
                       ? 'Checkout Pro generando preferencias automáticamente.'
                       : 'Configura MP_ACCESS_TOKEN en tu entorno para activar redirección automática a Mercado Pago.'}
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#0c1018] border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Verificación Criptográfica HMAC
                   </span>
-                  <p className="text-lg font-black text-white">
+                  <p className="text-lg font-black text-slate-900">
                     {mpConfig.hasWebhookSecret ? 'Firma Activa (SHA-256)' : 'Verificación API Directa'}
                   </p>
-                  <p className="text-[11px] text-slate-400">
-                    Cada pago es contrastado directamente contra <code className="text-cyan-400">GET /v1/payments/&#123;id&#125;</code> antes de descontar inventario.
+                  <p className="text-[11px] text-slate-500">
+                    Cada pago es contrastado directamente contra <code className="text-cyan-700 font-semibold">GET /v1/payments/&#123;id&#125;</code> antes de descontar inventario.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#0c1018] border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Endpoint de Notificaciones
                   </span>
-                  <p className="text-xs font-mono font-bold text-cyan-400 break-all">
+                  <p className="text-xs font-mono font-bold text-cyan-700 break-all">
                     /api/webhooks/mercadopago
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     Idempotente y tolerante a reintentos con registro completo en base de datos.
                   </p>
                 </div>
               </div>
 
               {/* Webhook Events Table */}
-              <div className="bg-[#0c1018] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+                <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
                     Últimos Eventos Webhook Recibidos ({webhookEvents.length})
                   </h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-800/80 text-slate-400 bg-slate-900/50">
+                      <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
                         <th className="py-3 px-4 font-bold">Fecha / Hora</th>
                         <th className="py-3 px-4 font-bold">Event ID / Recurso</th>
                         <th className="py-3 px-4 font-bold">Tópico / Acción</th>
@@ -1628,7 +1630,7 @@ export default function AdminConsolePage() {
                         <th className="py-3 px-4 font-bold text-right">Detalle</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-slate-200">
                       {webhookEvents.length === 0 ? (
                         <tr>
                           <td colSpan={6} className="py-12 text-center text-slate-500">
@@ -1637,33 +1639,33 @@ export default function AdminConsolePage() {
                         </tr>
                       ) : (
                         webhookEvents.map((ev) => (
-                          <tr key={ev.id} className="hover:bg-slate-800/30 transition-colors">
-                            <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
+                          <tr key={ev.id} className="hover:bg-slate-50/80 transition-colors">
+                            <td className="py-3 px-4 font-mono text-[11px] text-slate-500">
                               {new Date(ev.createdAt).toLocaleString('es-PE')}
                             </td>
-                            <td className="py-3 px-4 font-mono text-white">
+                            <td className="py-3 px-4 font-mono text-slate-900 font-semibold">
                               {ev.resourceId || ev.eventId}
                             </td>
-                            <td className="py-3 px-4 text-slate-300">
+                            <td className="py-3 px-4 text-slate-700">
                               {ev.topic}
                             </td>
                             <td className="py-3 px-4">
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                   ev.signatureValid
-                                    ? 'bg-emerald-500/15 text-emerald-300'
-                                    : 'bg-rose-500/15 text-rose-300'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-rose-50 text-rose-700 border border-rose-200'
                                 }`}
                               >
                                 {ev.signatureValid ? 'Válida' : 'Inválida'}
                               </span>
                             </td>
                             <td className="py-3 px-4">
-                              <span className="font-mono text-[11px] uppercase text-cyan-400">
+                              <span className="font-mono text-[11px] uppercase text-cyan-700 font-semibold">
                                 {ev.status}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-right text-slate-400 max-w-xs truncate">
+                            <td className="py-3 px-4 text-right text-slate-500 max-w-xs truncate">
                               {ev.errorMessage || 'OK'}
                             </td>
                           </tr>
@@ -1682,17 +1684,17 @@ export default function AdminConsolePage() {
           {activeSection === 'users' && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-black text-white">Auditoría de Inicios de Sesión</h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <h2 className="text-2xl font-black text-slate-900">Auditoría de Inicios de Sesión</h2>
+                <p className="text-xs text-slate-500 mt-1">
                   Registro cronológico de ingresos a la plataforma guardados en Neon PostgreSQL.
                 </p>
               </div>
 
-              <div className="bg-[#0c1018] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-800/80 text-slate-400 bg-slate-900/50">
+                      <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
                         <th className="py-3 px-4 font-bold"># ID</th>
                         <th className="py-3 px-4 font-bold">Usuario / Correo / RUC</th>
                         <th className="py-3 px-4 font-bold">Rol Asignado</th>
@@ -1700,7 +1702,7 @@ export default function AdminConsolePage() {
                         <th className="py-3 px-4 font-bold text-right">Estado</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-slate-200">
                       {paginatedUsers.length === 0 ? (
                         <tr>
                           <td colSpan={5} className="py-12 text-center text-slate-500">
@@ -1709,25 +1711,25 @@ export default function AdminConsolePage() {
                         </tr>
                       ) : (
                         paginatedUsers.map((u, i) => (
-                          <tr key={u.id || i} className="hover:bg-slate-800/30 transition-colors">
+                          <tr key={u.id || i} className="hover:bg-slate-50/80 transition-colors">
                             <td className="py-3 px-4 font-mono text-slate-500">#{u.id || i + 1}</td>
-                            <td className="py-3 px-4 font-bold text-white">{u.email}</td>
+                            <td className="py-3 px-4 font-bold text-slate-900">{u.email}</td>
                             <td className="py-3 px-4">
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                   u.role === 'admin'
-                                    ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
-                                    : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
+                                    ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                                    : 'bg-cyan-50 text-cyan-700 border border-cyan-200'
                                 }`}
                               >
                                 {u.role}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-slate-400">
+                            <td className="py-3 px-4 text-slate-500">
                               {u.createdAt ? new Date(u.createdAt).toLocaleString('es-PE') : 'Reciente'}
                             </td>
                             <td className="py-3 px-4 text-right">
-                              <span className="inline-flex items-center gap-1 text-emerald-400 font-bold text-[11px]">
+                              <span className="inline-flex items-center gap-1 text-emerald-600 font-bold text-[11px]">
                                 <Check className="w-3.5 h-3.5" /> Autenticado
                               </span>
                             </td>
@@ -1757,65 +1759,65 @@ export default function AdminConsolePage() {
           {activeSection === 'system' && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-black text-white">Diagnóstico del Sistema & Cloud</h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <h2 className="text-2xl font-black text-slate-900">Diagnóstico del Sistema & Cloud</h2>
+                <p className="text-xs text-slate-500 mt-1">
                   Estado de la infraestructura serverless en Neon DB, Mercado Pago y Vercel Blob.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-6 rounded-2xl bg-[#0c1018] border border-slate-800 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
                       <Database className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-sm text-white">Neon PostgreSQL Serverless</h3>
-                      <p className="text-[11px] text-slate-400">Base de datos relacional principal</p>
+                      <h3 className="font-bold text-sm text-slate-900">Neon PostgreSQL Serverless</h3>
+                      <p className="text-[11px] text-slate-500">Base de datos relacional principal</p>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-slate-800/80 space-y-2 text-xs">
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Estado de Conexión:</span>
-                      <span className="text-emerald-400 font-bold">Activo & En Línea</span>
+                      <span className="text-slate-500">Estado de Conexión:</span>
+                      <span className="text-emerald-600 font-bold">Activo & En Línea</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Tablas E-Commerce:</span>
-                      <span className="text-slate-200">
+                      <span className="text-slate-500">Tablas E-Commerce:</span>
+                      <span className="text-slate-800 font-medium">
                         products, orders, payments, stock_movements, webhook_events
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Total Registros:</span>
-                      <span className="text-slate-200">{products.length} productos / {orders.length} órdenes</span>
+                      <span className="text-slate-500">Total Registros:</span>
+                      <span className="text-slate-800 font-medium">{products.length} productos / {orders.length} órdenes</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-[#0c1018] border border-slate-800 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 border border-cyan-100 flex items-center justify-center">
                       <Upload className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-sm text-white">Vercel Blob Storage</h3>
-                      <p className="text-[11px] text-slate-400">Almacenamiento CDN para fotos de productos</p>
+                      <h3 className="font-bold text-sm text-slate-900">Vercel Blob Storage</h3>
+                      <p className="text-[11px] text-slate-500">Almacenamiento CDN para fotos de productos</p>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-slate-800/80 space-y-2 text-xs">
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Estado de Almacén:</span>
-                      <span className="text-cyan-400 font-bold">Público / CDN Global</span>
+                      <span className="text-slate-500">Estado de Almacén:</span>
+                      <span className="text-cyan-700 font-bold">Público / CDN Global</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Directorio de Subida:</span>
-                      <span className="text-slate-200 font-mono">products/</span>
+                      <span className="text-slate-500">Directorio de Subida:</span>
+                      <span className="text-slate-800 font-mono font-semibold">products/</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Endpoint Activo:</span>
-                      <span className="text-slate-200 font-mono">/api/upload</span>
+                      <span className="text-slate-500">Endpoint Activo:</span>
+                      <span className="text-slate-800 font-mono font-semibold">/api/upload</span>
                     </div>
                   </div>
                 </div>
@@ -1826,23 +1828,23 @@ export default function AdminConsolePage() {
       </main>
 
       {/* =================================================================== */}
-      {/* MODAL: PRODUCT CREATION & EDITION (WITH INVENTORY FIELDS) */}
+      {/* MODAL: PRODUCT CREATION & EDITION (LIGHT MODE) */}
       {/* =================================================================== */}
       {modalOpen && editingProduct && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#0d121c] border border-slate-800 rounded-3xl w-full max-w-2xl p-6 sm:p-8 space-y-6 my-8 max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-2xl p-6 sm:p-8 space-y-6 my-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
-                <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">
+                <span className="text-[10px] font-bold text-cyan-700 uppercase tracking-widest">
                   Gestor de Catálogo & Inventario
                 </span>
-                <h2 className="text-xl font-bold text-white mt-0.5">
+                <h2 className="text-xl font-bold text-slate-900 mt-0.5">
                   {editingProduct.id ? 'Editar Equipo' : 'Nuevo Equipo en Catálogo'}
                 </h2>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 ✕
               </button>
@@ -1850,8 +1852,8 @@ export default function AdminConsolePage() {
 
             <form onSubmit={handleSaveProduct} className="space-y-4 text-xs">
               {/* Vercel Blob Image Upload */}
-              <div className="p-4 rounded-2xl bg-black/40 border border-slate-800 space-y-3">
-                <label className="block font-bold text-slate-300">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <label className="block font-bold text-slate-700">
                   Foto Principal del Equipo (Vercel Blob Storage)
                 </label>
                 <div className="flex items-center gap-4">
@@ -1859,10 +1861,10 @@ export default function AdminConsolePage() {
                   <img
                     src={editingProduct.images?.[0] || 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800'}
                     alt="Preview"
-                    className="w-20 h-20 rounded-xl object-cover bg-black border border-slate-800 shrink-0"
+                    className="w-20 h-20 rounded-xl object-contain bg-white border border-slate-200 shrink-0 p-1"
                   />
                   <div className="flex-1 space-y-2">
-                    <label className="px-4 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/30 font-bold text-xs inline-flex items-center gap-2 cursor-pointer transition-colors">
+                    <label className="px-4 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-200 font-bold text-xs inline-flex items-center gap-2 cursor-pointer transition-colors">
                       <Upload className="w-4 h-4" />
                       {uploadingImage ? 'Subiendo archivo a Blob...' : 'Seleccionar archivo local'}
                       <input
@@ -1881,7 +1883,7 @@ export default function AdminConsolePage() {
                         setEditingProduct({ ...editingProduct, images: [e.target.value] })
                       }
                       placeholder="https://..."
-                      className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-1.5 text-white text-xs focus:border-cyan-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 text-xs focus:border-cyan-600 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1889,18 +1891,18 @@ export default function AdminConsolePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-slate-400 mb-1">Nombre del Equipo *</label>
+                  <label className="block font-bold text-slate-700 mb-1">Nombre del Equipo *</label>
                   <input
                     type="text"
                     required
                     value={editingProduct.name || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                    placeholder="Ej. Plancha Lizze Extreme Titanium"
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                    placeholder="Ej. Plancha Extreme"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-400 mb-1">Categoría</label>
+                  <label className="block font-bold text-slate-700 mb-1">Categoría</label>
                   <select
                     value={editingProduct.category || 'hair'}
                     onChange={(e) =>
@@ -1909,7 +1911,7 @@ export default function AdminConsolePage() {
                         category: e.target.value as 'hair' | 'barber',
                       })
                     }
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                   >
                     <option value="hair">Línea Hair (Alisados, Secado y Fototerapia)</option>
                     <option value="barber">Línea Barber (Clipper, Trimmer y Shaver)</option>
@@ -1920,7 +1922,7 @@ export default function AdminConsolePage() {
               {/* Prices & Temp */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-bold text-slate-400 mb-1">Precio Salón (S/) *</label>
+                  <label className="block font-bold text-slate-700 mb-1">Precio Salón (S/) *</label>
                   <input
                     type="number"
                     required
@@ -1930,17 +1932,17 @@ export default function AdminConsolePage() {
                         ...editingProduct,
                         prices: {
                           reg: Number(e.target.value),
-                          min: editingProduct.prices?.min || Number(e.target.value),
-                          salonPack: editingProduct.prices?.salonPack || Math.max(1, Number(e.target.value) - 20),
+                          min: Number(e.target.value),
+                          salonPack: editingProduct.prices?.salonPack || Number(e.target.value),
                         },
                       })
                     }
-                    placeholder="380"
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                    placeholder="350"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-400 mb-1">Pack Mayorista (S/)</label>
+                  <label className="block font-bold text-slate-700 mb-1">Pack Mayorista (S/)</label>
                   <input
                     type="number"
                     value={editingProduct.prices?.salonPack || ''}
@@ -1955,35 +1957,35 @@ export default function AdminConsolePage() {
                       })
                     }
                     placeholder="350"
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-400 mb-1">Temperatura Máxima</label>
+                  <label className="block font-bold text-slate-700 mb-1">Temperatura Máxima</label>
                   <input
                     type="text"
                     value={editingProduct.temp || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, temp: e.target.value })}
                     placeholder="250°C (480°F)"
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Inventory Fields */}
-              <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-bold text-cyan-400 mb-1">Código SKU</label>
+                  <label className="block font-bold text-cyan-700 mb-1">Código SKU</label>
                   <input
                     type="text"
                     value={editingProduct.sku || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
                     placeholder="LIZ-EXT-001"
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:border-cyan-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono focus:border-cyan-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-cyan-400 mb-1">Stock Físico Total</label>
+                  <label className="block font-bold text-cyan-700 mb-1">Stock Físico Total</label>
                   <input
                     type="number"
                     min={0}
@@ -1991,11 +1993,11 @@ export default function AdminConsolePage() {
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, stock: Math.max(0, Number(e.target.value)) })
                     }
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:border-cyan-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono focus:border-cyan-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-cyan-400 mb-1">Alerta Stock Bajo</label>
+                  <label className="block font-bold text-cyan-700 mb-1">Alerta Stock Bajo</label>
                   <input
                     type="number"
                     min={0}
@@ -2006,45 +2008,45 @@ export default function AdminConsolePage() {
                         lowStockThreshold: Math.max(0, Number(e.target.value)),
                       })
                     }
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:border-cyan-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono focus:border-cyan-600 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-slate-400 mb-1">Frase Destacada / Punchline</label>
+                <label className="block font-bold text-slate-700 mb-1">Frase Destacada / Punchline</label>
                 <input
                   type="text"
                   value={editingProduct.punchline || ''}
                   onChange={(e) => setEditingProduct({ ...editingProduct, punchline: e.target.value })}
                   placeholder="Alisado brasileño profesional en la mitad de pasadas"
-                  className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-400 mb-1">Descripción Detallada</label>
+                <label className="block font-bold text-slate-700 mb-1">Descripción Detallada</label>
                 <textarea
                   rows={3}
                   value={editingProduct.longDesc || ''}
                   onChange={(e) => setEditingProduct({ ...editingProduct, longDesc: e.target.value })}
                   placeholder="Detalles sobre placas de titanio nano-revestido, cable giratorio de 2.7m..."
-                  className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-800 flex justify-end gap-3">
+              <div className="pt-4 border-t border-slate-200 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 font-semibold transition-colors cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={savingProduct || uploadingImage}
-                  className="px-6 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold tracking-wider uppercase transition-all cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold tracking-wider uppercase transition-all cursor-pointer disabled:opacity-50 shadow-sm"
                 >
                   {savingProduct ? 'Guardando en Neon...' : 'Guardar en Base de Datos'}
                 </button>
@@ -2055,41 +2057,41 @@ export default function AdminConsolePage() {
       )}
 
       {/* =================================================================== */}
-      {/* MODAL: QUICK STOCK ADJUSTMENT (KARDEX) */}
+      {/* MODAL: QUICK STOCK ADJUSTMENT (KARDEX - LIGHT MODE) */}
       {/* =================================================================== */}
       {stockModalProduct && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0d121c] border border-slate-800 rounded-3xl w-full max-w-md p-6 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md p-6 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">
+                <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">
                   Movimiento de Kardex
                 </span>
-                <h3 className="text-lg font-bold text-white mt-0.5">{stockModalProduct.name}</h3>
+                <h3 className="text-lg font-bold text-slate-900 mt-0.5">{stockModalProduct.name}</h3>
               </div>
               <button
                 onClick={() => setStockModalProduct(null)}
-                className="p-1 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             <form onSubmit={handleAdjustStock} className="space-y-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-black/40 border border-slate-800 flex justify-between items-center">
-                <span className="text-slate-400">Stock físico actual:</span>
-                <span className="text-base font-black text-white font-mono">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span className="text-slate-600 font-medium">Stock físico actual:</span>
+                <span className="text-base font-black text-slate-900 font-mono">
                   {stockModalProduct.stock ?? 0} unid. ({stockModalProduct.reservedStock ?? 0} reservadas)
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-400 mb-1">Tipo de Operación</label>
+                  <label className="block font-bold text-slate-700 mb-1">Tipo de Operación</label>
                   <select
                     value={stockType}
                     onChange={(e) => setStockType(e.target.value as 'restock' | 'manual_adjustment' | 'return')}
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:outline-none"
                   >
                     <option value="restock">Ingreso Mercadería (+)</option>
                     <option value="return">Devolución (+)</option>
@@ -2098,41 +2100,41 @@ export default function AdminConsolePage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-400 mb-1">Cantidad (+ o -)</label>
+                  <label className="block font-bold text-slate-700 mb-1">Cantidad (+ o -)</label>
                   <input
                     type="number"
                     required
                     value={stockDelta}
                     onChange={(e) => setStockDelta(Number(e.target.value))}
-                    className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-slate-400 mb-1">Motivo / Guía de Remisión *</label>
+                <label className="block font-bold text-slate-700 mb-1">Motivo / Guía de Remisión *</label>
                 <input
                   type="text"
                   required
                   value={stockReason}
                   onChange={(e) => setStockReason(e.target.value)}
                   placeholder="Ej. Importación lote Brasil #042"
-                  className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:outline-none"
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+              <div className="pt-3 border-t border-slate-200 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setStockModalProduct(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={savingStock || stockDelta === 0}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer disabled:opacity-50 shadow-xs"
                 >
                   {savingStock ? 'Registrando...' : 'Registrar en Kardex'}
                 </button>
@@ -2143,34 +2145,34 @@ export default function AdminConsolePage() {
       )}
 
       {/* =================================================================== */}
-      {/* MODAL: ORDER DETAIL, PAYMENT VERIFICATION & SHIPPING TRACKING */}
+      {/* MODAL: ORDER DETAIL, PAYMENT VERIFICATION & SHIPPING TRACKING (LIGHT MODE) */}
       {/* =================================================================== */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#0d121c] border border-slate-800 rounded-3xl w-full max-w-4xl p-6 sm:p-8 space-y-6 my-8 max-h-[92vh] overflow-y-auto shadow-2xl">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-4xl p-6 sm:p-8 space-y-6 my-8 max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xl font-black text-white font-mono">
+                  <span className="text-xl font-black text-slate-900 font-mono">
                     {selectedOrder.orderNumber || `#${selectedOrder.id}`}
                   </span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
                       selectedOrder.paymentStatus === 'paid'
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-amber-50 text-amber-700 border border-amber-200'
                     }`}
                   >
                     Pago: {selectedOrder.paymentStatus}
                   </span>
                   {selectedOrder.stockCommitted && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-50 text-cyan-700 border border-cyan-200">
                       Stock Descontado
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-400 mt-1">
-                  Cliente: <strong className="text-white">{selectedOrder.customerName}</strong> •{' '}
+                <p className="text-xs text-slate-500 mt-1">
+                  Cliente: <strong className="text-slate-900">{selectedOrder.customerName}</strong> •{' '}
                   <span className="uppercase">{selectedOrder.invoiceType}</span>: {selectedOrder.customerDoc}
                 </p>
               </div>
@@ -2180,14 +2182,14 @@ export default function AdminConsolePage() {
                   type="button"
                   onClick={() => handleSyncWithMercadoPago(selectedOrder.id)}
                   disabled={syncingMpOrder}
-                  className="px-3.5 py-2 rounded-xl bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white border border-sky-500/30 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncingMpOrder ? 'animate-spin' : ''}`} />
                   {syncingMpOrder ? 'Consultando MP...' : 'Sincronizar con Mercado Pago'}
                 </button>
                 <button
                   onClick={() => setSelectedOrder(null)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                  className="p-2 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
                 >
                   ✕
                 </button>
@@ -2195,7 +2197,7 @@ export default function AdminConsolePage() {
             </div>
 
             {loadingOrderDetail && (
-              <div className="text-xs text-cyan-400 animate-pulse">
+              <div className="text-xs text-cyan-600 font-semibold animate-pulse">
                 Cargando historial completo de pagos y eventos...
               </div>
             )}
@@ -2203,18 +2205,18 @@ export default function AdminConsolePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
               {/* Left column: Admin Management Form */}
               <form onSubmit={handleSaveOrderDetail} className="lg:col-span-7 space-y-4">
-                <div className="p-4 rounded-2xl bg-black/40 border border-slate-800 space-y-4">
-                  <h4 className="font-bold text-white uppercase tracking-wider text-[11px] flex items-center gap-2">
-                    <Truck className="w-4 h-4 text-cyan-400" /> Control de Estados & Tracking de Envío
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-2">
+                    <Truck className="w-4 h-4 text-cyan-600" /> Control de Estados & Tracking de Envío
                   </h4>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-slate-400 mb-1">Estado Logístico</label>
+                      <label className="block font-bold text-slate-700 mb-1">Estado Logístico</label>
                       <select
                         value={orderForm.status}
                         onChange={(e) => setOrderForm({ ...orderForm, status: e.target.value })}
-                        className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                       >
                         <option value="pendiente_pago">Pendiente de Pago</option>
                         <option value="pendiente_whatsapp">Pendiente WhatsApp</option>
@@ -2227,11 +2229,11 @@ export default function AdminConsolePage() {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-slate-400 mb-1">Estado Financiero</label>
+                      <label className="block font-bold text-slate-700 mb-1">Estado Financiero</label>
                       <select
                         value={orderForm.paymentStatus}
                         onChange={(e) => setOrderForm({ ...orderForm, paymentStatus: e.target.value })}
-                        className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                       >
                         <option value="unpaid">No Pagado (unpaid)</option>
                         <option value="pending">En Validación (pending)</option>
@@ -2244,35 +2246,35 @@ export default function AdminConsolePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-slate-400 mb-1">Agencia / Courier</label>
+                      <label className="block font-bold text-slate-700 mb-1">Agencia / Courier</label>
                       <input
                         type="text"
                         value={orderForm.shippingCarrier}
                         onChange={(e) => setOrderForm({ ...orderForm, shippingCarrier: e.target.value })}
                         placeholder="Ej. Shalom / Olva Courier / Motorizado"
-                        className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block font-bold text-slate-400 mb-1">Código de Seguimiento / Guía</label>
+                      <label className="block font-bold text-slate-700 mb-1">Código de Seguimiento / Guía</label>
                       <input
                         type="text"
                         value={orderForm.trackingCode}
                         onChange={(e) => setOrderForm({ ...orderForm, trackingCode: e.target.value })}
                         placeholder="Ej. SHM-9823412"
-                        className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:border-cyan-500 focus:outline-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono focus:border-cyan-600 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-bold text-slate-400 mb-1">Notas Internas de Administración</label>
+                    <label className="block font-bold text-slate-700 mb-1">Notas Internas de Administración</label>
                     <textarea
                       rows={2}
                       value={orderForm.adminNotes}
                       onChange={(e) => setOrderForm({ ...orderForm, adminNotes: e.target.value })}
                       placeholder="Observaciones de facturación, número de serie despachado..."
-                      className="w-full bg-[#121824] border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-cyan-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-cyan-600 focus:outline-none"
                     />
                   </div>
 
@@ -2280,7 +2282,7 @@ export default function AdminConsolePage() {
                     <button
                       type="submit"
                       disabled={savingOrderAdmin}
-                      className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50 shadow-xs"
                     >
                       {savingOrderAdmin ? 'Guardando cambios...' : 'Guardar Cambios de Orden'}
                     </button>
@@ -2288,17 +2290,17 @@ export default function AdminConsolePage() {
                 </div>
 
                 {/* Items Breakdown */}
-                <div className="p-4 rounded-2xl bg-black/40 border border-slate-800 space-y-3">
-                  <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
                     Equipos en la Orden (Total: S/ {Number(selectedOrder.total).toFixed(2)})
                   </h4>
-                  <div className="divide-y divide-slate-800/60">
+                  <div className="divide-y divide-slate-200">
                     {(selectedOrder.items || []).map((it, idx) => (
                       <div key={idx} className="py-2 flex justify-between">
-                        <span className="text-slate-200">
+                        <span className="text-slate-700">
                           <strong>{it.qty}x</strong> {it.name} ({it.voltage || '220V'})
                         </span>
-                        <span className="font-mono font-bold text-emerald-400">
+                        <span className="font-mono font-bold text-emerald-600">
                           S/ {(it.qty * Number(it.price)).toFixed(2)}
                         </span>
                       </div>
@@ -2309,22 +2311,22 @@ export default function AdminConsolePage() {
 
               {/* Right column: Payments & Timeline */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="p-4 rounded-2xl bg-black/40 border border-slate-800 space-y-3">
-                  <h4 className="font-bold text-white uppercase tracking-wider text-[11px] flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-sky-400" /> Transacciones de Pago
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-2">
+                    <CreditCard className="w-4 h-4 text-sky-600" /> Transacciones de Pago
                   </h4>
                   {selectedOrder.payments && selectedOrder.payments.length > 0 ? (
                     <div className="space-y-2">
                       {selectedOrder.payments.map((pay) => (
                         <div
                           key={pay.id}
-                          className="p-3 rounded-xl bg-[#121824] border border-slate-800 space-y-1"
+                          className="p-3 rounded-xl bg-white border border-slate-200 space-y-1 shadow-2xs"
                         >
                           <div className="flex justify-between font-mono">
-                            <span className="text-cyan-400 font-bold">MP #{pay.externalPaymentId}</span>
-                            <span className="uppercase font-bold text-white">{pay.status}</span>
+                            <span className="text-cyan-700 font-bold">MP #{pay.externalPaymentId}</span>
+                            <span className="uppercase font-bold text-slate-900">{pay.status}</span>
                           </div>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-[11px] text-slate-600">
                             Monto: S/ {Number(pay.amount).toFixed(2)} • Medio:{' '}
                             {pay.paymentMethodId || pay.paymentType || 'N/A'}
                           </p>
@@ -2341,17 +2343,17 @@ export default function AdminConsolePage() {
                   )}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-black/40 border border-slate-800 space-y-3">
-                  <h4 className="font-bold text-white uppercase tracking-wider text-[11px] flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-amber-400" /> Bitácora de Eventos
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-amber-600" /> Bitácora de Eventos
                   </h4>
                   {selectedOrder.events && selectedOrder.events.length > 0 ? (
                     <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                       {selectedOrder.events.map((ev) => (
                         <div key={ev.id} className="border-l-2 border-cyan-500 pl-3 py-0.5">
-                          <p className="font-bold text-slate-200">{ev.description}</p>
+                          <p className="font-bold text-slate-800">{ev.description}</p>
                           {ev.toState && (
-                            <p className="text-[11px] text-slate-400">Estado: {ev.toState}</p>
+                            <p className="text-[11px] text-slate-600">Estado: {ev.toState}</p>
                           )}
                           <span className="text-[10px] text-slate-500 font-mono">
                             {new Date(ev.createdAt).toLocaleString('es-PE')} • {ev.actor}
