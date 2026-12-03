@@ -30,6 +30,8 @@ import {
   Clock,
   Webhook,
   Sliders,
+  Star,
+  X,
 } from 'lucide-react';
 import { Product } from '@/lib/products-data';
 import { OrderRecord, StockMovementRecord, WebhookEventRecord } from '@/lib/db';
@@ -198,6 +200,7 @@ export default function AdminConsolePage() {
   // Product Modal State
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Partial<Product> | null>(null);
+  const [newImageUrl, setNewImageUrl] = useState('');
   const [uploadingImage, setUploadingImage] = useState(false);
   const [savingProduct, setSavingProduct] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -311,37 +314,105 @@ export default function AdminConsolePage() {
     signOut({ callbackUrl: '/login' });
   };
 
-  // Image Upload directly to Vercel Blob
+  // Multi-Image Upload directly to Vercel Blob (hasta 10 fotos por producto)
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
 
+    const currentImages = (editingProduct?.images || []).filter(Boolean);
+    const remainingSlots = Math.max(0, 10 - currentImages.length);
+    if (remainingSlots === 0) {
+      alert('Cada equipo admite un máximo de 10 imágenes en la galería.');
+      e.target.value = '';
+      return;
+    }
+
+    const filesToUpload = files.slice(0, remainingSlots);
     setUploadingImage(true);
+    const uploadedUrls: string[] = [];
+
     try {
-      const formData = new FormData();
-      formData.append('file', file);
+      for (const file of filesToUpload) {
+        const formData = new FormData();
+        formData.append('file', file);
 
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
 
-      const data = await res.json();
-      if (data.url) {
+        const data = await res.json();
+        if (data.url) {
+          uploadedUrls.push(data.url);
+        } else {
+          alert(data.error || `Error subiendo "${file.name}" a Blob`);
+        }
+      }
+
+      if (uploadedUrls.length > 0) {
         setEditingProduct((prev) => ({
           ...prev,
-          images: [data.url, ...(prev?.images?.slice(1) || [])],
+          images: [...(prev?.images || []).filter(Boolean), ...uploadedUrls].slice(0, 10),
         }));
-        notify('Imagen subida exitosamente a Vercel Blob.');
-      } else {
-        alert(data.error || 'Error subiendo imagen a Blob');
+        notify(
+          uploadedUrls.length === 1
+            ? 'Imagen agregada a la galería (Vercel Blob).'
+            : `${uploadedUrls.length} imágenes agregadas a la galería (Vercel Blob).`
+        );
       }
     } catch (err) {
       console.error(err);
       alert('Error de conexión al subir imagen a Blob');
     } finally {
       setUploadingImage(false);
+      e.target.value = '';
     }
+  };
+
+  const handleAddImageUrl = () => {
+    const trimmed = newImageUrl.trim();
+    if (!trimmed) return;
+    if (!trimmed.startsWith('https://') && !(trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
+      alert('La URL debe empezar con https:// o ser una ruta local (/products/...).');
+      return;
+    }
+    const currentImages = (editingProduct?.images || []).filter(Boolean);
+    if (currentImages.length >= 10) {
+      alert('Cada equipo admite un máximo de 10 imágenes.');
+      return;
+    }
+    setEditingProduct((prev) => ({
+      ...prev,
+      images: [...(prev?.images || []).filter(Boolean), trimmed],
+    }));
+    setNewImageUrl('');
+  };
+
+  const handleSetPrimaryImage = (index: number) => {
+    setEditingProduct((prev) => {
+      const list = [...(prev?.images || [])];
+      if (index <= 0 || index >= list.length) return prev;
+      const [selected] = list.splice(index, 1);
+      return { ...prev, images: [selected, ...list] };
+    });
+  };
+
+  const handleMoveImage = (index: number, direction: -1 | 1) => {
+    setEditingProduct((prev) => {
+      const list = [...(prev?.images || [])];
+      const target = index + direction;
+      if (target < 0 || target >= list.length) return prev;
+      [list[index], list[target]] = [list[target], list[index]];
+      return { ...prev, images: list };
+    });
+  };
+
+  const handleRemoveImage = (index: number) => {
+    setEditingProduct((prev) => {
+      const list = [...(prev?.images || [])];
+      list.splice(index, 1);
+      return { ...prev, images: list };
+    });
   };
 
   // Save product in Neon DB
@@ -352,12 +423,18 @@ export default function AdminConsolePage() {
       return;
     }
 
+    const cleanedImages = (editingProduct.images || []).map((u) => u.trim()).filter(Boolean);
+    if (cleanedImages.length === 0) {
+      alert('Agrega al menos una imagen para el equipo antes de guardar.');
+      return;
+    }
+
     setSavingProduct(true);
     try {
       const res = await fetch('/api/admin/products', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(editingProduct),
+        body: JSON.stringify({ ...editingProduct, images: cleanedImages }),
       });
 
       const data = await res.json();
@@ -365,6 +442,7 @@ export default function AdminConsolePage() {
         notify('Producto e inventario sincronizados correctamente en Neon PostgreSQL.');
         setModalOpen(false);
         setEditingProduct(null);
+        setNewImageUrl('');
         fetchData();
       } else {
         alert(data.error || 'Error al guardar producto');
@@ -1166,12 +1244,19 @@ export default function AdminConsolePage() {
                             <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                               <td className="py-3.5 px-4">
                                 <div className="flex items-center gap-3">
-                                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img
-                                    src={p.images[0]}
-                                    alt={p.name}
-                                    className="w-12 h-12 rounded-lg object-contain bg-slate-50 border border-slate-200 shrink-0 p-1"
-                                  />
+                                  <div className="relative shrink-0">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                      src={p.images[0]}
+                                      alt={p.name}
+                                      className="w-12 h-12 rounded-lg object-contain bg-slate-50 border border-slate-200 p-1"
+                                    />
+                                    {p.images.length > 1 && (
+                                      <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md bg-slate-900 text-white text-[9px] font-bold leading-none shadow-xs">
+                                        +{p.images.length - 1}
+                                      </span>
+                                    )}
+                                  </div>
                                   <div className="min-w-0 max-w-xs">
                                     <p className="font-bold text-slate-900 truncate">{p.name}</p>
                                     <p className="text-[10px] text-slate-500 font-mono">
@@ -1851,40 +1936,142 @@ export default function AdminConsolePage() {
             </div>
 
             <form onSubmit={handleSaveProduct} className="space-y-4 text-xs">
-              {/* Vercel Blob Image Upload */}
+              {/* Vercel Blob Multi-Image Gallery Manager */}
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <label className="block font-bold text-slate-700">
-                  Foto Principal del Equipo (Vercel Blob Storage)
-                </label>
-                <div className="flex items-center gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={editingProduct.images?.[0] || 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800'}
-                    alt="Preview"
-                    className="w-20 h-20 rounded-xl object-contain bg-white border border-slate-200 shrink-0 p-1"
-                  />
-                  <div className="flex-1 space-y-2">
-                    <label className="px-4 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-200 font-bold text-xs inline-flex items-center gap-2 cursor-pointer transition-colors">
-                      <Upload className="w-4 h-4" />
-                      {uploadingImage ? 'Subiendo archivo a Blob...' : 'Seleccionar archivo local'}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleImageUpload}
-                        disabled={uploadingImage}
-                        className="hidden"
-                      />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label className="block font-bold text-slate-800">
+                      Galería de Imágenes del Equipo (Vercel Blob Storage)
                     </label>
-                    <p className="text-[11px] text-slate-500">O ingresa una URL web directa:</p>
+                    <p className="text-[11px] text-slate-500">
+                      La primera foto es la portada del catálogo. Puedes subir hasta 10 fotos y reordenarlas.
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
+                    {(editingProduct.images || []).filter(Boolean).length} / 10 fotos
+                  </span>
+                </div>
+
+                {/* Current Gallery Thumbnails Grid */}
+                {(editingProduct.images || []).filter(Boolean).length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {(editingProduct.images || []).filter(Boolean).map((imgUrl, idx, arr) => (
+                      <div
+                        key={`${imgUrl}-${idx}`}
+                        className={`relative group rounded-xl bg-white border p-2 flex flex-col gap-2 transition-all ${
+                          idx === 0
+                            ? 'border-cyan-500 ring-2 ring-cyan-500/15'
+                            : 'border-slate-200 hover:border-slate-300'
+                        }`}
+                      >
+                        {idx === 0 && (
+                          <span className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-cyan-600 text-white text-[9px] font-black uppercase tracking-wide shadow-xs">
+                            Principal
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(idx)}
+                          title="Quitar imagen"
+                          className="absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full bg-white/95 hover:bg-rose-600 text-slate-500 hover:text-white border border-slate-200 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imgUrl}
+                          alt={`Foto ${idx + 1}`}
+                          className="w-full h-24 rounded-lg object-contain bg-slate-50 p-1"
+                        />
+
+                        <div className="flex items-center justify-between gap-1 pt-1 border-t border-slate-100">
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => handleMoveImage(idx, -1)}
+                              disabled={idx === 0}
+                              title="Mover a la izquierda"
+                              className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            >
+                              <ChevronLeft className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMoveImage(idx, 1)}
+                              disabled={idx === arr.length - 1}
+                              title="Mover a la derecha"
+                              className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            >
+                              <ChevronRight className="w-3 h-3" />
+                            </button>
+                          </div>
+
+                          {idx > 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => handleSetPrimaryImage(idx)}
+                              title="Usar como portada principal"
+                              className="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold flex items-center gap-0.5 cursor-pointer"
+                            >
+                              <Star className="w-2.5 h-2.5" /> Portada
+                            </button>
+                          ) : (
+                            <span className="text-[10px] font-bold text-cyan-700">#1</span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="py-6 text-center rounded-xl border border-dashed border-slate-300 bg-white text-slate-400 text-xs">
+                    Aún no hay fotos cargadas. Sube una o varias imágenes para este equipo.
+                  </div>
+                )}
+
+                {/* Upload Multiple Files + Add URL */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+                  <label
+                    className={`px-4 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-200 font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0 ${
+                      uploadingImage || (editingProduct.images || []).filter(Boolean).length >= 10
+                        ? 'opacity-50 pointer-events-none'
+                        : 'cursor-pointer'
+                    }`}
+                  >
+                    <Upload className="w-4 h-4" />
+                    {uploadingImage ? 'Subiendo fotos...' : 'Subir fotos (una o varias)'}
                     <input
-                      type="url"
-                      value={editingProduct.images?.[0] || ''}
-                      onChange={(e) =>
-                        setEditingProduct({ ...editingProduct, images: [e.target.value] })
-                      }
-                      placeholder="https://..."
-                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 text-xs focus:border-cyan-600 focus:outline-none"
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleImageUpload}
+                      disabled={uploadingImage || (editingProduct.images || []).filter(Boolean).length >= 10}
+                      className="hidden"
                     />
+                  </label>
+
+                  <div className="flex-1 flex gap-2">
+                    <input
+                      type="text"
+                      value={newImageUrl}
+                      onChange={(e) => setNewImageUrl(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleAddImageUrl();
+                        }
+                      }}
+                      placeholder="O pega una URL https://... para agregar otra foto"
+                      className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 text-xs focus:border-cyan-600 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddImageUrl}
+                      disabled={!newImageUrl.trim() || (editingProduct.images || []).filter(Boolean).length >= 10}
+                      className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs disabled:opacity-40 cursor-pointer shrink-0"
+                    >
+                      + URL
+                    </button>
                   </div>
                 </div>
               </div>

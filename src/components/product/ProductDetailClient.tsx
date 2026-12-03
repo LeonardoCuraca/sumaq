@@ -67,7 +67,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
 
           {product.images.length > 1 && (
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
               {product.images.map((img, idx) => (
                 <button
                   key={idx}
