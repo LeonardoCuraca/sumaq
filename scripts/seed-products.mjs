@@ -16,7 +16,7 @@ if (syncMode && process.env.MERCADOPAGO_ACCESS_TOKEN) {
       ${process.env.MERCADOPAGO_ACCESS_TOKEN},
       ${process.env.MERCADOPAGO_PUBLIC_KEY || null},
       ${process.env.MERCADOPAGO_WEBHOOK_SECRET || null},
-      ${process.env.NEXT_PUBLIC_SITE_URL || 'https://sumaq-tau.vercel.app'},
+      ${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.sumaqimportaciones.com'},
       NOW()
     )
     ON CONFLICT (provider) DO UPDATE SET

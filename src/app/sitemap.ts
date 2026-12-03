@@ -2,7 +2,10 @@ import type { MetadataRoute } from 'next';
 import { getAllProducts } from '@/lib/db';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXTAUTH_URL || 'https://sumaq.pe';
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.NEXTAUTH_URL ||
+    'https://www.sumaqimportaciones.com';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

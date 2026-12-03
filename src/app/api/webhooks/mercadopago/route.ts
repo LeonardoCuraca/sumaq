@@ -77,6 +77,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ received: true, ignored: topic }, { status: 200 });
     }
 
+    // Notificación sintética del botón "Simular notificación" de Mercado Pago (ID ficticio 123456)
+    if (body.live_mode === false && resourceId === '123456') {
+      await updateWebhookEventStatus(
+        webhookLogId,
+        'processed',
+        'Simulación de notificación Mercado Pago verificada correctamente'
+      );
+      return NextResponse.json({ received: true, simulated: true, signatureValid }, { status: 200 });
+    }
+
     const mpConfig = getMpConfigStatus();
     if (!mpConfig.configured) {
       await updateWebhookEventStatus(webhookLogId, 'failed', 'MP_ACCESS_TOKEN no configurado');

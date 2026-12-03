@@ -134,7 +134,7 @@ export async function createMercadoPagoPreference(
   const baseUrl = (
     input.baseUrl ||
     process.env.NEXT_PUBLIC_SITE_URL ||
-    'https://sumaq-tau.vercel.app'
+    'https://www.sumaqimportaciones.com'
   ).replace(/\/$/, '');
 
   const mpItems = input.items.map((item) => ({
@@ -172,7 +172,7 @@ export async function createMercadoPagoPreference(
       items: mpItems,
       payer: {
         name: input.customerName,
-        email: input.customerEmail || `cliente.${input.orderId}@sumaqimport.pe`,
+        email: input.customerEmail || `cliente.${input.orderId}@sumaqimportaciones.com`,
         phone: {
           area_code: '51',
           number: input.customerPhone.replace(/\D/g, '').replace(/^51/, ''),
